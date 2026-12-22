@@ -14,9 +14,9 @@ import metas from "@/data/metaData";
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  readonly params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const slug = params.slug;
+  const { slug } = await params;
   const work = workData.find((w) => slug === w.slug);
 
   return {
