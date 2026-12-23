@@ -64,16 +64,21 @@ const FrontendLayout: React.FC<FrontendLayoutProps> = ({ children, title }) => {
         {/* children content end  */}
 
         {/* footer  */}
-        <div className="mt-24 mb-12 border-t border-white/10 pt-12">
+        <div className="mt-24 mb-12 pb-24 md:pb-0 border-t border-white/10 pt-12">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="text-slate-400 font-medium text-center md:text-start">
-              <Copyright className="inline w-4 h-4 me-2" /> {currentYear} |&nbsp;
-              <Link className="text-secondary hover:text-white transition-colors" href="/">
+            <div className="text-slate-400 font-medium text-center md:text-start flex items-center gap-2 flex-wrap justify-center md:justify-start">
+              <span>
+                <Copyright className="inline w-4 h-4 me-1.5" /> {currentYear}
+              </span>
+              <span>•</span>
+              <Link className="text-secondary hover:text-white transition-colors font-semibold" href="/">
                 {metas.user.name}
               </Link>
+              <span>•</span>
+              <span className="text-slate-400 text-sm">{metas.user.role}</span>
             </div>
 
-            <div className="flex items-center justify-center gap-6">
+            <div className="flex items-center justify-center gap-4 sm:gap-6 flex-wrap">
               {socials.map((social, index) => (
                 <a
                   key={index}

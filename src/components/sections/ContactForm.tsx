@@ -25,6 +25,9 @@ export default function ContactForm() {
     const newErrors: Record<string, string> = {};
 
     for (const [key, value] of formData.entries()) {
+      if (key === "mobile") {
+        continue; // Mobile number is optional
+      }
       if (!value) {
         newErrors[key] = `The ${key.replace("_", " ")} is required.`;
       } else if (key === "email" && !/\S+@\S+\.\S+/.test(value as string)) {
@@ -138,14 +141,15 @@ export default function ContactForm() {
             htmlFor="mobile"
             className="block text-sm font-semibold leading-6 text-white"
           >
-            Mobile Number
+            Mobile Number <span className="text-slate-400 font-normal text-xs">(Optional)</span>
           </label>
           <div className="mt-2.5">
             <input
               id="mobile"
               name="mobile"
-              type="number"
-              className="bg-transparent block w-full rounded-md border-0 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6"
+              type="tel"
+              placeholder="+977-XXXXXXXXXX"
+              className="bg-transparent block w-full rounded-md border-0 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-500 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6"
             />
           </div>
 

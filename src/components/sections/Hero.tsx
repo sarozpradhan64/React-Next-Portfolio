@@ -3,33 +3,33 @@ import Link from "next/link";
 import Image from "next/image";
 import metas from "@/data/metaData";
 import Button from "../Button";
+import { ArrowUpRight, Download } from "lucide-react";
 
 const Hero = () => {
   return (
     <div className="flex flex-col lg:flex-row items-center justify-between min-h-[70vh] py-12 gap-12">
       <div className="flex-1 text-center lg:text-start">
-        <h3 className="text-xl md:text-2xl text-secondary mb-4 font-bold tracking-widest uppercase">
+        <h3 className="text-lg md:text-xl text-secondary mb-3 font-bold tracking-widest uppercase">
           Hi 👋, I&apos;m
         </h3>
-        <h1 className="text-5xl md:text-7xl lg:text-8xl mb-6 text-white font-extrabold leading-none">
-          {metas.user.name} <br />
-          <span className="text-3xl pb-6 md:text-4xl lg:text-5xl inline-block mt-4 bg-gradient-to-r from-secondary to-orange-400 bg-clip-text text-transparent font-bold">
-            {metas.user.whoAmI}
-          </span>
+
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-4 text-white font-extrabold tracking-tight leading-tight">
+          {metas.user.name}
         </h1>
+
+        <div className="text-xl sm:text-2xl lg:text-3xl font-bold mb-6 bg-gradient-to-r from-secondary via-orange-400 to-amber-300 bg-clip-text text-transparent leading-snug">
+          {metas.user.role}
+        </div>
         
-        <p className="max-w-xl text-slate-400 text-lg mb-10 mx-auto lg:mx-0">
-          Crafting exceptional digital experiences with modern technologies and a focus on performance and usability.
+        <p className="max-w-2xl text-slate-300 text-base sm:text-lg mb-10 leading-relaxed mx-auto lg:mx-0">
+          {metas.description}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-          <Link href="/contact" className="w-full sm:w-auto">
-            <Button className="w-full sm:w-auto px-10">Work with me</Button>
-          </Link>
-
           <Link href="/works" className="w-full sm:w-auto">
-            <Button color="transparent" outline="light" className="w-full sm:w-auto px-10">
-              Explore My Works
+            <Button className="w-full sm:w-auto px-8 flex items-center justify-center gap-2">
+              <span>Explore projects</span>
+              <ArrowUpRight className="w-4 h-4 inline" />
             </Button>
           </Link>
         </div>

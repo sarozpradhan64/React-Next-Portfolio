@@ -17,7 +17,7 @@ function HighlightedProject({
         <div className="flex-1">
           <SectionTitle title={"Featured Projects"} />
           <p className="text-slate-400 text-lg max-w-2xl leading-relaxed">
-            A curated selection of the Projects i have worked on.
+            A curated selection of production systems and enterprise platforms I have engineered.
           </p>
         </div>
 
