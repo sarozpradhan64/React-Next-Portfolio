@@ -85,7 +85,30 @@ export default function WorkFilter({ works }: { readonly works: Work[] }) {
   }, []);
 
   const filteredWorks = works.filter((work) => {
-    const matchType = activeType === "all" || work.type === activeType;
+    const workTypeLower = work.type.toLowerCase();
+    const activeTypeLower = activeType.toLowerCase();
+
+    let matchType = activeType === "all" || workTypeLower.includes(activeTypeLower);
+    if (!matchType) {
+      if (activeType === "software") {
+        matchType =
+          workTypeLower.includes("saas") ||
+          workTypeLower.includes("software") ||
+          workTypeLower.includes("lms") ||
+          workTypeLower.includes("devops");
+      } else if (activeType === "website") {
+        matchType =
+          workTypeLower.includes("website") ||
+          workTypeLower.includes("web") ||
+          workTypeLower.includes("portal") ||
+          workTypeLower.includes("publication");
+      } else if (activeType === "mobile") {
+        matchType = workTypeLower.includes("mobile") || workTypeLower.includes("app");
+      } else if (activeType === "open source") {
+        matchType = workTypeLower.includes("open source") || work.source !== null;
+      }
+    }
+
     const matchTech = activeTech === "all" || work.stacks.includes(activeTech);
     return matchType && matchTech;
   });
@@ -158,9 +181,9 @@ export default function WorkFilter({ works }: { readonly works: Work[] }) {
       </aside>
 
       <main className="lg:w-3/4 flex-grow">
-        <div className="mb-12">
+        <div className="mb-6 lg:mb-12 space-y-4">
           <ul
-            className="flex flex-wrap items-center gap-3 list-none justify-start md:justify-start"
+            className="flex flex-wrap items-center gap-2 sm:gap-3 list-none justify-start"
             id="portfolio-type-filters"
           >
             {["all", "software", "website", "mobile", "open source"].map(
@@ -174,6 +197,37 @@ export default function WorkFilter({ works }: { readonly works: Work[] }) {
               ),
             )}
           </ul>
+
+          {/* Mobile/tablet technology filter */}
+          <div className="lg:hidden">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2">
+              <button
+                type="button"
+                onClick={() => handleTechFilter("all")}
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all ${
+                  activeTech === "all"
+                    ? "bg-secondary/15 text-secondary border border-secondary/30"
+                    : "bg-white/5 text-slate-400 border border-white/5 hover:text-white"
+                }`}
+              >
+                All Tech ({activeTechCount})
+              </button>
+              {allTechs.map((tech) => (
+                <button
+                  key={tech}
+                  type="button"
+                  onClick={() => handleTechFilter(tech)}
+                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all ${
+                    activeTech === tech
+                      ? "bg-secondary/15 text-secondary border border-secondary/30"
+                      : "bg-white/5 text-slate-400 border border-white/5 hover:text-white"
+                  }`}
+                >
+                  {tech}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         {(() => {

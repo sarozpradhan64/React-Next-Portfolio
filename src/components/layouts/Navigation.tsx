@@ -16,25 +16,25 @@ const links = [
     title: "home",
     href: "/",
     isExternal: false,
-    icon: <House className="w-4 inline md:me-4 me-2" />,
+    icon: <House className="w-4" />,
   },
   {
     title: "works",
     isExternal: false,
     href: "/works",
-    icon: <BriefcaseBusiness className="w-4 inline md:me-4 me-2" />,
+    icon: <BriefcaseBusiness className="w-4" />,
   },
   {
     title: "blogs",
     isExternal: false,
     href: "/blogs",
-    icon: <BookOpen className="w-4 inline md:me-4 me-2" />,
+    icon: <BookOpen className="w-4" />,
   },
   {
     title: "contact",
     isExternal: false,
     href: "/contact",
-    icon: <Mail className="w-4 inline md:me-4 me-2" />,
+    icon: <Mail className="w-4" />,
   },
 ];
 
@@ -58,19 +58,20 @@ const Navigation = () => {
       }
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [isHomePage]);
 
   return (
     <>
       <div
         className={`${
           isSticky
-            ? "sticky top-8 backdrop-blur-md border-b border-white/10"
+            ? "sticky top-0 backdrop-blur-md border-b border-white/10"
             : "relative bg-dark"
         } md:block hidden z-50`}
       >

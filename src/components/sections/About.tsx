@@ -8,7 +8,7 @@ import About2 from "../../../public/img/about-2.jpg";
 
 const About = () => {
   return (
-    <div className="py-24 grid lg:grid-cols-2 gap-16 items-center">
+    <div className="py-16 md:py-24 grid lg:grid-cols-2 gap-16 items-center">
         <div className="order-2 lg:order-1">
           <SectionTitle title={"About Me"} />
 
@@ -39,14 +39,14 @@ const About = () => {
                 <Image
                   className="rounded-3xl shadow-2xl border border-white/10 grayscale hover:grayscale-0 transition-all duration-700"
                   src={About1}
-                  alt="about"
+                  alt={`${metas.user.name} - ${metas.user.role}`}
                 />
               </div>
               <div>
                 <Image
                   className="rounded-3xl shadow-2xl border border-white/10 grayscale hover:grayscale-0 transition-all duration-700"
                   src={About2}
-                  alt="about 2"
+                  alt={`${metas.user.name} working on software architecture`}
                 />
               </div>
             </div>

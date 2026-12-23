@@ -4,15 +4,33 @@ const metas = {
   user: {
     name: "Saroj Pradhan",
     email: "sarozpradhan64@gmail.com",
-    whoAmI: "Software Engineer",
-    about: `I am an experienced software developer with expertise in building scalable, high-performance applications. I am passionate about leveraging the latest technologies to deliver innovative and reliable solutions.`,
+    role: "Full-Stack Software Engineer",
+    specialization: "Laravel • Python/Django • React/Next.js",
+    whoAmI: "Full-Stack Software Engineer (Laravel • Python/Django • React/Next.js)",
+    about: `I am a Full-Stack Software Engineer experienced in taking complex enterprise products from database design to production deployment. From leading engineering teams on learning management systems to architecting recruitment platforms and HRMS ecosystems serving thousands of employers and job seekers, I specialize in Laravel, Django/FastAPI, and React/Next.js.`,
   },
-  title: "Saroj Pradhan | Freelancer, Software Engineer, Web Developer",
+  title: "Saroj Pradhan | Full-Stack Software Engineer",
   description:
-    "Transform your business with Saroj Pradhan's expertise. Custom websites, apps & software tailored for growth. Innovative solutions, optimized performance.",
+    "Architecting scalable enterprise platforms, high-traffic recruitment systems, and AI-powered web applications with a focus on system performance and clean architecture.",
   photoPath: "/img/photo.webp",
-  keywords:
-   ["web developer, software developer, freelancer, nepal, freelancer in kathmandu, web developer in kathmandu, Web developer, Custom website design, Web application development, Business software solutions, Full-stack developer, Responsive web design, E-commerce websites, SEO optimization, Business growth technology, Tailored digital solutions, Web performance optimization"]
+  keywords: [
+    "Saroj Pradhan",
+    "Full-Stack Software Engineer",
+    "Senior Software Engineer",
+    "Laravel",
+    "Django",
+    "FastAPI",
+    "React",
+    "Next.js",
+    "System Architecture",
+    "Enterprise SaaS",
+    "ATS",
+    "HRMS",
+    "LMS",
+    "Docker",
+    "PostgreSQL",
+    "REST API"
+  ],
 };
 
 export default metas;

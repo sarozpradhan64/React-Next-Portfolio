@@ -1,4 +1,11 @@
 // work data model
+export interface WorkArchitecture {
+  backend?: string;
+  frontend?: string;
+  database?: string;
+  infrastructure?: string;
+}
+
 export interface Work {
   title: string;
   slug: string;
@@ -12,4 +19,8 @@ export interface Work {
   stacks: string[];
   is_featured: boolean;
   company?: string;
+  impact_summary?: string;
+  overview?: string;
+  architecture?: WorkArchitecture;
+  keyFeatures?: string[];
 }
