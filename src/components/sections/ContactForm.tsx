@@ -1,9 +1,8 @@
-
 "use client";
 
 import React, { FormEvent, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { CheckCircleIcon } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 export default function ContactForm() {
   const form = useRef<HTMLFormElement | null>(null);
@@ -14,33 +13,44 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
 
+  const clearFieldError = (field: string) => {
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
+
   const sendEmail = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.current) return;
 
     setIsLoading(true);
+    setMessage(null);
 
-    // Validate form fields
     const formData = new FormData(e.currentTarget);
     const newErrors: Record<string, string> = {};
 
     for (const [key, value] of formData.entries()) {
       if (key === "mobile") {
-        continue; // Mobile number is optional
+        continue;
       }
-      if (!value) {
+      const trimmed = typeof value === "string" ? value.trim() : "";
+      if (!trimmed) {
         newErrors[key] = `The ${key.replace("_", " ")} is required.`;
-      } else if (key === "email" && !/\S+@\S+\.\S+/.test(value as string)) {
-        newErrors[key] = `The email is not valid.`;
+      } else if (key === "email" && !/\S+@\S+\.\S+/.test(trimmed)) {
+        newErrors[key] = "Please enter a valid email address.";
       }
     }
+
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       setIsLoading(false);
       return;
     }
 
-    // Send email if validation passes
     emailjs
       .sendForm(
         process.env.NEXT_PUBLIC_EMAIL_JS_SERVICE_ID as string,
@@ -53,155 +63,161 @@ export default function ContactForm() {
       .then(
         () => {
           form.current?.reset();
-          setMessage({ success: true, message: "Message sent successfully." });
+          setMessage({
+            success: true,
+            message: "Message sent successfully.",
+          });
           setErrors({});
           setIsLoading(false);
         },
-        (error) => {
-          setMessage({ success: false, message: error });
+        (error: { text?: string } | string) => {
+          const errorText =
+            typeof error === "string"
+              ? error
+              : error?.text || "Failed to send message. Please try again.";
+          setMessage({ success: false, message: errorText });
           setIsLoading(false);
           setErrors({});
         }
       );
   };
 
+  const inputClassName =
+    "block w-full rounded-xl bg-dark-lighter border border-white/10 px-4 py-3 text-white text-sm placeholder:text-slate-500 focus:border-secondary focus:outline-none transition-colors";
+
   return (
-    <form
-      ref={form}
-      onSubmit={sendEmail}
-      method="POST"
-      className="lg:flex-auto"
-    >
-      <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+    <form ref={form} onSubmit={sendEmail} method="POST">
+      <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="first-name"
-            className="block text-sm font-semibold leading-6 text-white"
+            className="block text-sm font-medium text-slate-300 mb-2"
           >
             First name
           </label>
-          <div className="mt-2.5">
-            <input
-              type="text"
-              name="first_name"
-              id="first-name"
-              autoComplete="given-name"
-              className="bg-transparent block w-full rounded-md border-0 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6"
-            />
-          </div>
-
+          <input
+            type="text"
+            name="first_name"
+            id="first-name"
+            autoComplete="given-name"
+            placeholder="John"
+            onChange={() => clearFieldError("first_name")}
+            className={inputClassName}
+          />
           {errors.first_name && (
-            <div className="mt-2 text-red-600">{errors?.first_name}</div>
+            <p className="mt-1.5 text-xs text-red-400">{errors.first_name}</p>
           )}
         </div>
+
         <div>
           <label
             htmlFor="last_name"
-            className="block text-sm font-semibold leading-6 text-white"
+            className="block text-sm font-medium text-slate-300 mb-2"
           >
             Last name
           </label>
-          <div className="mt-2.5">
-            <input
-              type="text"
-              name="last_name"
-              id="last-name"
-              autoComplete="family-name"
-              className="bg-transparent block w-full rounded-md border-0 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6"
-            />
-          </div>
-
+          <input
+            type="text"
+            name="last_name"
+            id="last_name"
+            autoComplete="family-name"
+            placeholder="Doe"
+            onChange={() => clearFieldError("last_name")}
+            className={inputClassName}
+          />
           {errors.last_name && (
-            <div className="mt-2 text-red-600">{errors?.last_name}</div>
+            <p className="mt-1.5 text-xs text-red-400">{errors.last_name}</p>
           )}
         </div>
+
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-semibold leading-6 text-white"
+            className="block text-sm font-medium text-slate-300 mb-2"
           >
             Email
           </label>
-          <div className="mt-2.5">
-            <input
-              id="email"
-              name="email"
-              type="text"
-              className="bg-transparent block w-full rounded-md border-0 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6"
-            />
-          </div>
-
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@company.com"
+            onChange={() => clearFieldError("email")}
+            className={inputClassName}
+          />
           {errors.email && (
-            <div className="mt-2 text-red-600">{errors?.email}</div>
+            <p className="mt-1.5 text-xs text-red-400">{errors.email}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="mobile"
-            className="block text-sm font-semibold leading-6 text-white"
+            className="block text-sm font-medium text-slate-300 mb-2"
           >
-            Mobile Number <span className="text-slate-400 font-normal text-xs">(Optional)</span>
+            Mobile{" "}
+            <span className="text-slate-500 font-normal text-xs">
+              (Optional)
+            </span>
           </label>
-          <div className="mt-2.5">
-            <input
-              id="mobile"
-              name="mobile"
-              type="tel"
-              placeholder="+977-XXXXXXXXXX"
-              className="bg-transparent block w-full rounded-md border-0 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-500 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6"
-            />
-          </div>
-
-          {errors.mobile && (
-            <div className="mt-2 text-red-600">{errors?.mobile}</div>
-          )}
+          <input
+            id="mobile"
+            name="mobile"
+            type="tel"
+            autoComplete="tel"
+            placeholder="+977-98XXXXXXXX"
+            className={inputClassName}
+          />
         </div>
 
         <div className="sm:col-span-2">
           <label
             htmlFor="message"
-            className="block text-sm font-semibold leading-6 text-white"
+            className="block text-sm font-medium text-slate-300 mb-2"
           >
             Message
           </label>
-          <div className="mt-2.5">
-            <textarea
-              id="message"
-              name="message"
-              rows={4}
-              className="bg-transparent block w-full rounded-md border-0 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6"
-              defaultValue={""}
-            />
-          </div>
-
+          <textarea
+            id="message"
+            name="message"
+            rows={5}
+            placeholder="Tell me about your project or idea..."
+            onChange={() => clearFieldError("message")}
+            className={inputClassName}
+            defaultValue=""
+          />
           {errors.message && (
-            <div className="mt-2 text-red-600">{errors?.message}</div>
+            <p className="mt-1.5 text-xs text-red-400">{errors.message}</p>
           )}
         </div>
       </div>
-      <div className="mt-10">
+
+      <div className="mt-6">
         <button
           type="submit"
-          className="flex justify-center items-center w-full rounded-md bg-primary px-3.5 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          disabled={isLoading}
+          className="inline-flex justify-center items-center w-full sm:w-auto px-8 py-3 rounded-xl bg-secondary hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed text-sm font-bold text-dark transition-colors"
         >
-          {isLoading ? <div className="btn-spinner"></div> : "Let’s talk"}
+          {isLoading ? <div className="btn-spinner"></div> : "Send Message"}
         </button>
       </div>
 
       {message && (
-        <>
-          {message?.success ? (
-            <div className="mt-4 text-green-600">
-              <CheckCircleIcon className="h-6 inline me-1" /> {message?.message}
-            </div>
+        <div
+          className={`mt-5 flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm border ${
+            message.success
+              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+              : "bg-red-500/10 border-red-500/30 text-red-300"
+          }`}
+        >
+          {message.success ? (
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
           ) : (
-            <div className="mt-4 text-red-600">
-              {/* <ExclamationCircleIcon className="h-6 inline me-1" />{" "} */}
-              {message?.message}
-            </div>
+            <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
           )}
-        </>
+          <span>{message.message}</span>
+        </div>
       )}
     </form>
   );
